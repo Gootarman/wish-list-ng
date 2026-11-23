@@ -63,6 +63,59 @@
     tick();
   }
 
+  /* ---------- Питомец: зрачки следят за курсором ---------- */
+
+  function initPeeker() {
+    var svg = document.getElementById("peeker");
+    if (!svg) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var pupils = svg.querySelectorAll(".pupil");
+    var eyes = [[48, 86], [72, 86]]; // координаты глаз в системе viewBox
+
+    function track(x, y) {
+      var r = svg.getBoundingClientRect();
+      if (r.width === 0) return;
+      var s = r.width / 120;
+      for (var i = 0; i < pupils.length; i++) {
+        var ex = r.left + eyes[i][0] * s;
+        var ey = r.top + eyes[i][1] * s;
+        var dx = x - ex;
+        var dy = y - ey;
+        var d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var k = Math.min(d / 40, 1) * 3; // не даём зрачку вылезти из белка
+        pupils[i].style.transform =
+          "translate(" + (dx / d * k).toFixed(2) + "px," + (dy / d * k).toFixed(2) + "px)";
+      }
+    }
+
+    window.addEventListener("mousemove", function (e) {
+      var x = e.clientX, y = e.clientY;
+      requestAnimationFrame(function () { track(x, y); });
+    });
+    window.addEventListener("touchmove", function (e) {
+      var t = e.touches[0];
+      if (!t) return;
+      var x = t.clientX, y = t.clientY;
+      requestAnimationFrame(function () { track(x, y); });
+    }, { passive: true });
+  }
+
+  /* ---------- Полоска прогресса прокрутки ---------- */
+
+  function initScrollProgress() {
+    var bar = document.getElementById("scroll-bar");
+    if (!bar) return;
+    function upd() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? window.scrollY / max : 0;
+      bar.style.width = (p * 100).toFixed(2) + "%";
+    }
+    window.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
+  }
+
   /* ---------- Снежинки ---------- */
 
   function makeSnow() {
@@ -82,41 +135,54 @@
     }
   }
 
-  /* ---------- Фильтр категорий ---------- */
+  /* ---------- Волшебный след за курсором ---------- */
 
-  var activeFilter = "all";
-
-  function renderChips() {
-    var nav = document.getElementById("chips");
-    nav.innerHTML = "";
-
-    /* Показываем только категории, в которых есть подарки */
-    var used = {};
-    CONFIG.gifts.forEach(function (g) { used[g.category] = true; });
-    var cats = CONFIG.categories.filter(function (c) { return used[c.id]; });
-
-    var all = ["all"].concat(cats.map(function (c) { return c.id; }));
-    var labels = { all: "Все" };
-    cats.forEach(function (c) { labels[c.id] = c.label; });
-
-    all.forEach(function (id) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "chip" + (id === activeFilter ? " chip--active" : "");
-      btn.textContent = labels[id];
-      btn.setAttribute("aria-pressed", String(id === activeFilter));
-      btn.addEventListener("click", function () {
-        activeFilter = id;
-        renderChips();
-        renderGrid();
-      });
-      nav.appendChild(btn);
+  function initCursorTrail() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var SYMBOLS = ["✦", "✨", "❄", "•", "❅"];
+    var COLORS = ["#e8b64c", "#ffffff", "#e05561", "#57b877", "#6aa6e8"];
+    var last = 0;
+    window.addEventListener("mousemove", function (e) {
+      var now = Date.now();
+      if (now - last < 55) return;
+      last = now;
+      var s = document.createElement("span");
+      s.className = "trail";
+      s.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+      s.style.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      s.style.left = (e.clientX + (Math.random() * 14 - 7)).toFixed(0) + "px";
+      s.style.top = (e.clientY + (Math.random() * 14 - 7)).toFixed(0) + "px";
+      s.style.fontSize = (9 + Math.random() * 8).toFixed(0) + "px";
+      document.body.appendChild(s);
+      setTimeout(function () { s.remove(); }, 900);
     });
+  }
+
+  /* ---------- Всплывающий счётчик выбора ---------- */
+
+  var toastTimer = null;
+
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("toast--show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("toast--show");
+    }, 2400);
   }
 
   /* ---------- Конфетти при выборе ---------- */
 
   function confetti(anchor) {
+    /* Питомец радостно подпрыгивает */
+    var pk = document.getElementById("peek-frame");
+    if (pk) {
+      pk.classList.remove("hop");
+      void pk.offsetWidth; // перезапуск анимации
+      pk.classList.add("hop");
+    }
+
     var rect = anchor.getBoundingClientRect();
     var colors = ["#e05561", "#57b877", "#e8b64c", "#6aa6e8", "#ffffff"];
     for (var i = 0; i < 26; i++) {
@@ -136,18 +202,15 @@
     }
   }
 
-  /* ---------- Счётчик выбранного ---------- */
-
-  function updatePickStatus() {
-    var el = document.getElementById("pick-status");
+  function announcePicks() {
     var total = CONFIG.gifts.length;
     var n = claimed.size;
     if (n === 0) {
-      el.textContent = "Выбирай — можно несколько 🎁";
+      toast("Выбирай — можно несколько 🎁");
     } else if (n < total) {
-      el.textContent = "Выбрано " + n + " из " + total + " 🎁";
+      toast("Выбрано " + n + " из " + total + " 🎁");
     } else {
-      el.textContent = "Ты выбрала всё! Лучший Новый год обеспечен 🎄";
+      toast("Ты выбрала всё! Лучший Новый год обеспечен 🎄");
     }
   }
 
@@ -199,6 +262,7 @@
       }
       saveClaimed(claimed);
       renderGrid();
+      announcePicks();
     });
 
     return card;
@@ -208,9 +272,7 @@
     var grid = document.getElementById("grid");
     grid.innerHTML = "";
 
-    var gifts = CONFIG.gifts.filter(function (g) {
-      return activeFilter === "all" || g.category === activeFilter;
-    });
+    var gifts = CONFIG.gifts.slice();
 
     gifts.forEach(function (g, i) {
       var card = cardElement(g);
@@ -219,7 +281,6 @@
     });
 
     document.getElementById("empty").hidden = gifts.length > 0;
-    updatePickStatus();
   }
 
   /* ---------- Сброс ---------- */
@@ -229,6 +290,7 @@
       claimed.clear();
       saveClaimed(claimed);
       renderGrid();
+      announcePicks();
     });
   }
 
@@ -236,8 +298,10 @@
 
   renderHero();
   startCountdown();
+  initPeeker();
+  initCursorTrail();
+  initScrollProgress();
   makeSnow();
-  renderChips();
   renderGrid();
   bindReset();
 })();

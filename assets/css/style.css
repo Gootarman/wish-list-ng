@@ -74,13 +74,14 @@ img { max-width: 100%; }
   z-index: 2;
   max-width: 860px;
   margin: 0 auto;
-  padding: calc(32px + env(safe-area-inset-top, 0px)) 20px 24px;
+  padding: calc(40px + env(safe-area-inset-top, 0px)) 20px 24px;
   text-align: center;
 }
 
 /* Гирлянда */
 
 .garland {
+  position: relative;
   display: flex;
   justify-content: center;
   gap: clamp(14px, 4vw, 34px);
@@ -88,6 +89,116 @@ img { max-width: 100%; }
   border-top: 2px solid #2c3f2f;
   max-width: 520px;
   margin: 0 auto;
+}
+
+/* Гномик-хозяин на сугробе */
+
+.pick-hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 34px;
+}
+
+.peek-frame {
+  position: relative;
+  width: 140px;
+  height: 176px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.peek-svg { display: block; width: 100%; height: auto; }
+
+.mound {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, #f3f8ff 0%, #cfe0f5 55%, #9db6d6 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  z-index: 2;
+}
+
+.mitten {
+  position: absolute;
+  bottom: 34px;
+  width: 28px;
+  height: 21px;
+  background: #b23a48;
+  border-radius: 12px 12px 10px 10px;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .18);
+  z-index: 3;
+}
+
+.mitten--left { left: calc(50% - 86px); transform: rotate(8deg); }
+.mitten--right { right: calc(50% - 86px); transform: rotate(-8deg); }
+
+.pupil { transition: transform .08s linear; }
+
+@keyframes peek-hop {
+  0%, 100% { transform: none; }
+  35%      { transform: translateY(-14px); }
+  65%      { transform: translateY(3px); }
+}
+
+.peek-frame.hop { animation: peek-hop .5s ease; }
+
+/* Всплывающий счётчик */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  background: rgba(20, 28, 48, .95);
+  border: 1px solid var(--gold);
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: .95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  z-index: 70;
+}
+
+.toast--show { opacity: 1; transform: translate(-50%, 0); }
+
+/* След за курсором */
+
+.trail {
+  position: fixed;
+  pointer-events: none;
+  z-index: 55;
+  transform: translate(-50%, -50%);
+  animation: trail-fade .85s ease-out forwards;
+}
+
+@keyframes trail-fade {
+  from { opacity: .95; transform: translate(-50%, -50%) scale(1); }
+  to   { opacity: 0; transform: translate(-50%, calc(-50% + 16px)) scale(.3); }
+}
+
+/* Полоска прогресса прокрутки */
+
+.scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  z-index: 60;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--red) 0 140px,
+    var(--gold) 140px 280px,
+    var(--green) 280px 420px,
+    var(--blue) 420px 560px
+  );
 }
 
 .bulb {
@@ -177,38 +288,6 @@ img { max-width: 100%; }
   max-width: 1080px;
   margin: 0 auto;
   padding: 8px 20px 40px;
-}
-
-/* Чипы-фильтры */
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  margin: 8px 0 28px;
-}
-
-.chip {
-  font-family: inherit;
-  font-size: .95rem;
-  color: var(--text);
-  background: var(--bg-soft);
-  border: 1px solid var(--card-border);
-  border-radius: 999px;
-  padding: 8px 18px;
-  cursor: pointer;
-  transition: background .2s, border-color .2s, transform .1s;
-}
-
-.chip:hover { border-color: var(--gold); }
-.chip:active { transform: scale(.97); }
-
-.chip--active {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: #241a05;
-  font-weight: 700;
 }
 
 /* Сетка карточек */
@@ -411,6 +490,13 @@ img { max-width: 100%; }
 
 .footer__reset:hover { opacity: 1; }
 
+/* ---------- Мобильная версия ---------- */
+
+@media (max-width: 640px) {
+  /* Гномик на телефоне лишний — уступаем место подаркам */
+  .pick-hero { display: none; }
+}
+
 /* ---------- Уважение к настройкам движения ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -418,5 +504,8 @@ img { max-width: 100%; }
   .card, .card__ribbon, .hero__title { animation: none; }
   .card::after { display: none; }
   .confetti-piece { display: none; }
+  .peek-frame.hop { animation: none; }
+  .pupil { transition: none; }
+  .trail { display: none; }
   html { scroll-behavior: auto; }
 }
