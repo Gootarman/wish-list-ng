@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Список чудес для Артёма 🎄</title>
+  <meta name="description" content="Мой вишлист на Новый год — выбирай, что подарить 😉">
+  <meta property="og:title" content="Список чудес на НГ-2027 🎄">
+  <meta property="og:description" content="Загадал немного. Выбирай, что тебе по душе!">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Падающие снежинки (генерируются скриптом) -->
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="garland" aria-hidden="true">
+      <span class="bulb bulb--red"></span>
+      <span class="bulb bulb--gold"></span>
+      <span class="bulb bulb--green"></span>
+      <span class="bulb bulb--blue"></span>
+      <span class="bulb bulb--red"></span>
+      <span class="bulb bulb--gold"></span>
+      <span class="bulb bulb--green"></span>
+      <span class="bulb bulb--blue"></span>
+      <span class="bulb bulb--red"></span>
+      <span class="bulb bulb--gold"></span>
+    </div>
+
+    <h1 class="hero__title">Список чудес для <span id="owner-name">Артёма</span> 🎄</h1>
+    <p class="hero__message" id="love-message"></p>
+
+    <div class="countdown" id="countdown" aria-label="Отсчёт до Нового года">
+      <div class="countdown__unit"><span class="countdown__num" id="cd-days">--</span><span class="countdown__label">дней</span></div>
+      <div class="countdown__unit"><span class="countdown__num" id="cd-hours">--</span><span class="countdown__label">часов</span></div>
+      <div class="countdown__unit"><span class="countdown__num" id="cd-mins">--</span><span class="countdown__label">минут</span></div>
+      <div class="countdown__unit"><span class="countdown__num" id="cd-secs">--</span><span class="countdown__label">секунд</span></div>
+    </div>
+    <p class="countdown__caption">до боя курантов</p>
+  </header>
+
+  <main class="page">
+    <!-- Фильтр категорий -->
+    <nav class="chips" id="chips" aria-label="Категории подарков"></nav>
+
+    <p class="pick-status" id="pick-status"></p>
+
+    <!-- Сетка карточек -->
+    <section class="grid" id="grid" aria-live="polite"></section>
+
+    <p class="empty" id="empty" hidden>В этой категории пока пусто 🌬️</p>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__ps">P.S. Можно выбрать несколько 😉</p>
+    <button class="footer__reset" id="reset-choice" type="button">сбросить выбор</button>
+  </footer>
+
+  <script src="assets/js/gifts.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
