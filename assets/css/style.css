@@ -310,7 +310,13 @@ img { max-width: 100%; }
   position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--card);
+  /* фон + вертикальная «упаковочная» лента по центру */
+  background: linear-gradient(
+    90deg,
+    var(--card) calc(50% - 9px),
+    var(--ribbon, transparent) calc(50% - 9px) calc(50% + 9px),
+    var(--card) calc(50% + 9px)
+  );
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
   padding: 18px;
@@ -347,7 +353,14 @@ img { max-width: 100%; }
   border-color: rgba(232, 182, 76, .45);
 }
 
-.card--claimed { opacity: .55; }
+.card--claimed { opacity: .55; --ribbon: rgba(224, 85, 97, .32); }
+
+/* Цвета «упаковки» и шаров: 4 варианта по кругу */
+
+.card--c0 { --ribbon: rgba(224, 85, 97, .16); }
+.card--c1 { --ribbon: rgba(232, 182, 76, .18); }
+.card--c2 { --ribbon: rgba(87, 184, 119, .16); }
+.card--c3 { --ribbon: rgba(106, 166, 232, .16); }
 
 .card__ribbon {
   position: absolute;
@@ -380,18 +393,42 @@ img { max-width: 100%; }
   background: var(--bg-soft);
 }
 
-/* Запаска, если фото не загрузилось */
+/* Ёлочная игрушка: эмодзи внутри шара с подвесом */
 
 .card__emoji {
-  text-align: center;
-  font-size: 3.2rem;
-  line-height: 1;
-  padding: 38px 0;
-  margin-bottom: 10px;
-  border-radius: 12px;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, .07), transparent 75%);
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .4));
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 118px;
+  height: 118px;
+  font-size: 52px;
+  border-radius: 50%;
+  margin: 12px 0 16px;
+  position: relative;
+  box-shadow:
+    inset -10px -14px 22px rgba(0, 0, 0, .35),
+    inset 8px 10px 16px rgba(255, 255, 255, .22),
+    0 12px 24px rgba(0, 0, 0, .35);
 }
+
+.card__emoji::before { /* золотой подвес */
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 13px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #ecdca6, #b8934a);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+}
+
+.card--c0 .card__emoji { background: radial-gradient(circle at 32% 28%, #ef7783, #b93649 72%); }
+.card--c1 .card__emoji { background: radial-gradient(circle at 32% 28%, #f0cd7a, #b98a2b 72%); }
+.card--c2 .card__emoji { background: radial-gradient(circle at 32% 28%, #79c896, #2b7550 72%); }
+.card--c3 .card__emoji { background: radial-gradient(circle at 32% 28%, #84b4ee, #3a6aad 72%); }
 
 .card__title {
   font-size: 1.15rem;
@@ -471,24 +508,60 @@ img { max-width: 100%; }
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 16px 20px calc(28px + env(safe-area-inset-bottom, 0px));
-  color: var(--text-dim);
+  padding: 84px 20px calc(30px + env(safe-area-inset-bottom, 0px));
+  color: #33415f;
 }
 
-.footer__ps { margin: 0 0 8px; }
+/* Сугроб, на котором лежит подвал */
+
+.footer::before {
+  content: "";
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: 0;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 18%, #fbfdff 0%, #dbe9f8 62%, #c6dbf0 100%);
+  box-shadow: 0 -8px 30px rgba(198, 219, 240, .25);
+  z-index: -1;
+}
+
+.footer__ps { margin: 0 0 10px; font-size: 1.02rem; }
 
 .footer__reset {
   font-family: inherit;
   font-size: .8rem;
   background: none;
   border: none;
-  color: var(--text-dim);
-  opacity: .55;
+  color: #5a6a8c;
+  opacity: .85;
   cursor: pointer;
   text-decoration: underline dotted;
 }
 
 .footer__reset:hover { opacity: 1; }
+
+/* Бегущая строка-тикер */
+
+.ticker {
+  overflow: hidden;
+  margin-top: 22px;
+  font-size: .92rem;
+  color: var(--text-dim);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
 
 /* ---------- Мобильная версия ---------- */
 
@@ -507,5 +580,6 @@ img { max-width: 100%; }
   .peek-frame.hop { animation: none; }
   .pupil { transition: none; }
   .trail { display: none; }
+  .ticker__track { animation: none; }
   html { scroll-behavior: auto; }
 }

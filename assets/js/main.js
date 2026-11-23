@@ -276,6 +276,7 @@
 
     gifts.forEach(function (g, i) {
       var card = cardElement(g);
+      card.classList.add("card--c" + (i % 4));
       card.style.animationDelay = i * 70 + "ms";
       grid.appendChild(card);
     });
