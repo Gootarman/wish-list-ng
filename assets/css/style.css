@@ -526,33 +526,44 @@ img { max-width: 100%; }
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 84px 20px calc(30px + env(safe-area-inset-bottom, 0px));
-  color: #33415f;
+  padding: 110px 20px calc(34px + env(safe-area-inset-bottom, 0px));
+  color: var(--text-dim);
 }
 
-/* Сугроб, на котором лежит подвал */
+/* Снежная шапка над подвалом — тонкий декоративный край */
 
 .footer::before {
   content: "";
   position: absolute;
   left: -6%;
   right: -6%;
-  top: 0;
-  height: 96px;
+  top: -40px;
+  height: 80px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 18%, #fbfdff 0%, #dbe9f8 62%, #c6dbf0 100%);
+  background: radial-gradient(ellipse at 50% 30%, #fbfdff 0%, #dbe9f8 62%, #c6dbf0 100%);
   box-shadow: 0 -8px 30px rgba(198, 219, 240, .25);
   z-index: -1;
 }
 
-.footer__ps { margin: 0 0 10px; font-size: 1.02rem; }
+.footer__ps {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.footer__sub {
+  margin: 0 0 16px;
+  font-size: .95rem;
+  font-style: italic;
+  color: var(--text-dim);
+}
 
 .footer__reset {
   font-family: inherit;
   font-size: .8rem;
   background: none;
   border: none;
-  color: #5a6a8c;
+  color: #8fa0c4;
   opacity: .85;
   cursor: pointer;
   text-decoration: underline dotted;
