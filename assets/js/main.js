@@ -203,57 +203,64 @@
   }
 
   function announcePicks() {
-    var total = CONFIG.gifts.length;
-    var n = claimed.size;
-    if (n === 0) {
-      toast("Выбирай — можно несколько 🎁");
-    } else if (n < total) {
-      toast("Выбрано " + n + " из " + total + " 🎁");
+    if (claimed.size > 0) {
+      toast("Выбрано! Бежим заворачивать 🎁");
     } else {
-      toast("Ты выбрала всё! Лучший Новый год обеспечен 🎄");
+      toast("Один подарок — но какой! Жми «Беру на себя» 😉");
     }
   }
 
-  /* ---------- Карточки ---------- */
+  /* ---------- Единственный подарок ---------- */
 
-  function cardElement(gift) {
+  function renderGift() {
+    var slot = document.getElementById("gift-slot");
+    slot.innerHTML = "";
+
+    var gift = CONFIG.gifts[0];
+    if (!gift) return;
+
     var isClaimed = claimed.has(gift.id);
 
     var card = document.createElement("article");
-    card.className = "card" + (isClaimed ? " card--claimed" : "");
+    card.className = "gift-hero" + (isClaimed ? " gift-hero--claimed" : "");
 
     var html =
       (isClaimed ? '<div class="card__ribbon">Выбрано ❤️</div>' : "") +
       (gift.img
-        ? '<img class="card__img" src="' + gift.img + '" alt="" loading="lazy">'
-        : "") +
-      '<div class="card__emoji" aria-hidden="true">' + gift.emoji + "</div>" +
-      '<h2 class="card__title">' + gift.title + "</h2>" +
-      '<p class="card__why">' + gift.why + "</p>";
+        ? '<img class="gift-hero__img" src="' + gift.img + '" alt="" loading="lazy">'
+        : '<div class="card__emoji gift-hero__emoji" aria-hidden="true">' + gift.emoji + "</div>") +
+      '<h2 class="gift-hero__title">' + gift.title + "</h2>" +
+      '<p class="gift-hero__why">' + gift.why + "</p>" +
+      '<div class="gift-hero__actions">';
 
     if (gift.link) {
-      html += '<a class="card__link" href="' + gift.link +
-              '" target="_blank" rel="noopener noreferrer">посмотреть товар ↗</a>';
+      html += '<a class="gift-hero__link" href="' + gift.link +
+              '" target="_blank" rel="noopener noreferrer">посмотреть на Ozon ↗</a>';
     }
 
-    html += '<button type="button" class="card__btn"' +
+    html += '<button type="button" class="card__btn gift-hero__btn"' +
             (isClaimed ? ' aria-pressed="true"' : "") + ">" +
-            (isClaimed ? "Передумать" : "Беру на себя! 🎁") + "</button>";
+            (isClaimed ? "Передумать" : "Беру на себя! 🎁") + "</button></div>";
 
     card.innerHTML = html;
 
-    /* Фото есть, но не загрузилось (нет интернета) — показываем эмодзи */
-    var img = card.querySelector(".card__img");
-    var emojiBox = card.querySelector(".card__emoji");
+    /* Фото есть, но не загрузилось (нет интернета) — показываем шар с эмодзи */
+    var img = card.querySelector(".gift-hero__img");
     if (img) {
-      emojiBox.style.display = "none";
       img.addEventListener("error", function () {
-        img.remove();
-        emojiBox.style.display = "";
+        img.replaceWith(
+          (function () {
+            var d = document.createElement("div");
+            d.className = "card__emoji gift-hero__emoji";
+            d.setAttribute("aria-hidden", "true");
+            d.textContent = gift.emoji;
+            return d;
+          })()
+        );
       });
     }
 
-    card.querySelector(".card__btn").addEventListener("click", function () {
+    card.querySelector(".gift-hero__btn").addEventListener("click", function () {
       if (claimed.has(gift.id)) {
         claimed.delete(gift.id);
       } else {
@@ -261,27 +268,11 @@
         confetti(this);
       }
       saveClaimed(claimed);
-      renderGrid();
+      renderGift();
       announcePicks();
     });
 
-    return card;
-  }
-
-  function renderGrid() {
-    var grid = document.getElementById("grid");
-    grid.innerHTML = "";
-
-    var gifts = CONFIG.gifts.slice();
-
-    gifts.forEach(function (g, i) {
-      var card = cardElement(g);
-      card.classList.add("card--c" + (i % 4));
-      card.style.animationDelay = i * 70 + "ms";
-      grid.appendChild(card);
-    });
-
-    document.getElementById("empty").hidden = gifts.length > 0;
+    slot.appendChild(card);
   }
 
   /* ---------- Сброс ---------- */
@@ -290,7 +281,7 @@
     document.getElementById("reset-choice").addEventListener("click", function () {
       claimed.clear();
       saveClaimed(claimed);
-      renderGrid();
+      renderGift();
       announcePicks();
     });
   }
@@ -303,6 +294,6 @@
   initCursorTrail();
   initScrollProgress();
   makeSnow();
-  renderGrid();
+  renderGift();
   bindReset();
 })();

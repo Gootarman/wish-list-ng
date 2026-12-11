@@ -47,55 +47,56 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>выбранное = сбудется&nbsp;&nbsp;❄&nbsp;&nbsp;можно выбрать всё, я не жадный&nbsp;&nbsp;❄&nbsp;&nbsp;таймер неумолим, как Дед Мороз&nbsp;&nbsp;❄&nbsp;&nbsp;робот-пылесос можно доверить мне&nbsp;&nbsp;❄&nbsp;&nbsp;главный подарок уже рядом&nbsp;&nbsp;❤️&nbsp;&nbsp;❄&nbsp;&nbsp;</span>
-        <span>выбранное = сбудется&nbsp;&nbsp;❄&nbsp;&nbsp;можно выбрать всё, я не жадный&nbsp;&nbsp;❄&nbsp;&nbsp;таймер неумолим, как Дед Мороз&nbsp;&nbsp;❄&nbsp;&nbsp;робот-пылесос можно доверить мне&nbsp;&nbsp;❄&nbsp;&nbsp;главный подарок уже рядом&nbsp;&nbsp;❤️&nbsp;&nbsp;❄&nbsp;&nbsp;</span>
+        <span>выбранное = сбудется&nbsp;&nbsp;❄&nbsp;&nbsp;один подарок — но какой!&nbsp;&nbsp;❄&nbsp;&nbsp;таймер неумолим, как Дед Мороз&nbsp;&nbsp;❄&nbsp;&nbsp;музыка заслуживает тишины вокруг&nbsp;&nbsp;❄&nbsp;&nbsp;главный подарок уже рядом&nbsp;&nbsp;❤️&nbsp;&nbsp;❄&nbsp;&nbsp;</span>
+        <span>выбранное = сбудется&nbsp;&nbsp;❄&nbsp;&nbsp;один подарок — но какой!&nbsp;&nbsp;❄&nbsp;&nbsp;таймер неумолим, как Дед Мороз&nbsp;&nbsp;❄&nbsp;&nbsp;музыка заслуживает тишины вокруг&nbsp;&nbsp;❄&nbsp;&nbsp;главный подарок уже рядом&nbsp;&nbsp;❤️&nbsp;&nbsp;❄&nbsp;&nbsp;</span>
       </div>
     </div>
   </header>
 
   <main class="page">
-    <!-- Гномик-хозяин: следит за курсором, держится за сугроб -->
-    <div class="pick-hero">
-      <div class="peek-frame" id="peek-frame">
-        <svg class="peek-svg" id="peeker" viewBox="0 0 120 150" width="140" height="175">
-          <ellipse cx="60" cy="148" rx="40" ry="34" fill="#2e5d43" />
-          <circle cx="60" cy="96" r="26" fill="#f2e3cf" />
-          <path d="M36 98 Q38 126 60 132 Q82 126 84 98 Q72 108 60 106 Q48 108 36 98 Z" fill="#f5f7ff" />
-          <circle cx="48" cy="86" r="6.5" fill="#fff" />
-          <circle cx="72" cy="86" r="6.5" fill="#fff" />
-          <circle class="pupil" cx="48" cy="86" r="3" fill="#243043" />
-          <circle class="pupil" cx="72" cy="86" r="3" fill="#243043" />
-          <path d="M40 76 Q48 72 55 76" stroke="#eef4ff" stroke-width="3" stroke-linecap="round" fill="none" />
-          <path d="M65 76 Q72 72 80 76" stroke="#eef4ff" stroke-width="3" stroke-linecap="round" fill="none" />
-          <circle cx="60" cy="98" r="5" fill="#eab59b" />
-          <circle cx="38" cy="102" r="4" fill="rgba(224,85,97,.3)" />
-          <circle cx="82" cy="102" r="4" fill="rgba(224,85,97,.3)" />
-          <path d="M22 76 C24 26 78 8 92 24 C102 36 98 60 98 76 L84 74 C84 42 40 44 38 76 Z" fill="#e05561" />
-          <rect x="18" y="70" width="84" height="13" rx="6.5" fill="#f5f7ff" />
-          <circle cx="30" cy="76.5" r="1.7" fill="#e8b64c" />
-          <circle cx="45" cy="76.5" r="1.7" fill="#e8b64c" />
-          <circle cx="60" cy="76.5" r="1.7" fill="#e8b64c" />
-          <circle cx="75" cy="76.5" r="1.7" fill="#e8b64c" />
-          <circle cx="90" cy="76.5" r="1.7" fill="#e8b64c" />
-          <circle cx="94" cy="20" r="9" fill="#f5f7ff" />
-        </svg>
+    <!-- Единственный подарок: гномик выглядывает сбоку, карточка по центру -->
+    <section class="gift-stage" aria-live="polite">
+      <!-- Гномик-хозяин: следит за курсором, держится за сугроб -->
+      <div class="pick-hero">
+        <div class="peek-frame" id="peek-frame">
+          <svg class="peek-svg" id="peeker" viewBox="0 0 120 150" width="140" height="175">
+            <ellipse cx="60" cy="148" rx="40" ry="34" fill="#2e5d43" />
+            <circle cx="60" cy="96" r="26" fill="#f2e3cf" />
+            <path d="M36 98 Q38 126 60 132 Q82 126 84 98 Q72 108 60 106 Q48 108 36 98 Z" fill="#f5f7ff" />
+            <circle cx="48" cy="86" r="6.5" fill="#fff" />
+            <circle cx="72" cy="86" r="6.5" fill="#fff" />
+            <circle class="pupil" cx="48" cy="86" r="3" fill="#243043" />
+            <circle class="pupil" cx="72" cy="86" r="3" fill="#243043" />
+            <path d="M40 76 Q48 72 55 76" stroke="#eef4ff" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M65 76 Q72 72 80 76" stroke="#eef4ff" stroke-width="3" stroke-linecap="round" fill="none" />
+            <circle cx="60" cy="98" r="5" fill="#eab59b" />
+            <circle cx="38" cy="102" r="4" fill="rgba(224,85,97,.3)" />
+            <circle cx="82" cy="102" r="4" fill="rgba(224,85,97,.3)" />
+            <path d="M22 76 C24 26 78 8 92 24 C102 36 98 60 98 76 L84 74 C84 42 40 44 38 76 Z" fill="#e05561" />
+            <rect x="18" y="70" width="84" height="13" rx="6.5" fill="#f5f7ff" />
+            <circle cx="30" cy="76.5" r="1.7" fill="#e8b64c" />
+            <circle cx="45" cy="76.5" r="1.7" fill="#e8b64c" />
+            <circle cx="60" cy="76.5" r="1.7" fill="#e8b64c" />
+            <circle cx="75" cy="76.5" r="1.7" fill="#e8b64c" />
+            <circle cx="90" cy="76.5" r="1.7" fill="#e8b64c" />
+            <circle cx="94" cy="20" r="9" fill="#f5f7ff" />
+          </svg>
+        </div>
+        <span class="mitten mitten--left" aria-hidden="true"></span>
+        <span class="mitten mitten--right" aria-hidden="true"></span>
+        <div class="mound" aria-hidden="true"></div>
       </div>
-      <span class="mitten mitten--left" aria-hidden="true"></span>
-      <span class="mitten mitten--right" aria-hidden="true"></span>
-      <div class="mound" aria-hidden="true"></div>
-    </div>
 
-    <!-- Сетка карточек -->
-    <section class="grid" id="grid" aria-live="polite"></section>
-
-    <p class="empty" id="empty" hidden>В этой категории пока пусто 🌬️</p>
+      <!-- Карточка подарка рендерится скриптом -->
+      <div class="gift-slot" id="gift-slot"></div>
+    </section>
   </main>
 
   <!-- Всплывающий счётчик выбора -->
   <div class="toast" id="toast" role="status"></div>
 
   <footer class="footer">
-    <p class="footer__ps">P.S. Можно выбрать несколько 😉</p>
+    <p class="footer__ps">P.S. А главный подарок — это ты ❤️</p>
     <button class="footer__reset" id="reset-choice" type="button">сбросить выбор</button>
   </footer>
 
